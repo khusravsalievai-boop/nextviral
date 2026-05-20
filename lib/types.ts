@@ -5,9 +5,10 @@ export interface Task {
   text: string;
   completed: boolean;
   priority: Priority;
+  recurring: boolean;
   createdAt: string; // ISO date string
   completedAt?: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD — for recurring tasks this tracks last-reset date
 }
 
 export interface DayRecord {

@@ -6,7 +6,25 @@ export function loadTasks(): Task[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = localStorage.getItem(TASKS_KEY);
-    return raw ? JSON.parse(raw) : [];
+    if (!raw) return [];
+    const tasks: Task[] = JSON.parse(raw);
+    const today = getTodayString();
+    let dirty = false;
+    const refreshed = tasks.map(t => {
+      // Migrate old tasks that lack the recurring field
+      if (t.recurring === undefined) {
+        dirty = true;
+        return { ...t, recurring: false };
+      }
+      // Reset recurring tasks that haven't been reset today
+      if (t.recurring && t.date !== today) {
+        dirty = true;
+        return { ...t, completed: false, completedAt: undefined, date: today };
+      }
+      return t;
+    });
+    if (dirty) localStorage.setItem(TASKS_KEY, JSON.stringify(refreshed));
+    return refreshed;
   } catch {
     return [];
   }

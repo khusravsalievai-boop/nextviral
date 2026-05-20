@@ -30,12 +30,13 @@ export default function Home() {
     saveTasks(next);
   }, []);
 
-  const addTask = (text: string, priority: Priority) => {
+  const addTask = (text: string, priority: Priority, recurring: boolean) => {
     const task: Task = {
       id: generateId(),
       text,
       completed: false,
       priority,
+      recurring,
       createdAt: new Date().toISOString(),
       date: getTodayString(),
     };

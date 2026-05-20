@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Trash2, Flag } from 'lucide-react';
+import { Check, Trash2, Flag, RefreshCw } from 'lucide-react';
 import { Task } from '@/lib/types';
 
 interface Props {
@@ -59,6 +59,14 @@ export default function TaskItem({ task, onToggle, onDelete }: Props) {
       >
         {task.text}
       </span>
+
+      {/* Recurring badge — always visible */}
+      {task.recurring && (
+        <span className="shrink-0 flex items-center gap-1 text-xs text-sky-400 bg-sky-500/10 border border-sky-500/20 px-1.5 py-0.5 rounded-md">
+          <RefreshCw size={9} />
+          Ежедн.
+        </span>
+      )}
 
       {/* Priority badge */}
       <span className={`hidden group-hover:inline-flex text-xs px-1.5 py-0.5 rounded-md border ${PRIORITY_COLORS[task.priority]} text-slate-300`}>
